@@ -61,6 +61,7 @@ h2 { margin:0; font-size:clamp(32px, 4vw, 52px); line-height:1.05; }
 .cards p { margin:0; color:var(--body); }
 .cards .tag { background:var(--soft); border:1px solid var(--line); }
 .cards p.line1 { color:var(--ink); }
+.cards .go { font-weight:600; }
 .next + .how { border-top:1px solid var(--line); }
 /* how */
 .how .wrap { padding-top:104px; padding-bottom:104px; display:flex; flex-direction:column; gap:48px; }
