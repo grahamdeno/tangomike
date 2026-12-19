@@ -54,6 +54,7 @@ h2 { margin:0; font-size:clamp(32px, 4vw, 52px); line-height:1.05; }
 .helddear .tag { background:#E3DCD1; } .helddear .line1 { color:#7A2E2A; }
 .repbell .tag { background:#C8FF00; } .repbell .line1 { color:#3F5200; }
 .zusammen .tag { background:#F0D6F2; } .zusammen .line1 { color:#6B2E6F; }
+.lineation .tag { background:#E8D4F0; } .lineation .line1 { color:#4A1C5C; }
 /* coming next */
 .next .wrap { padding-top:104px; padding-bottom:104px; display:flex; flex-direction:column; gap:48px; }
 .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:40px; }
