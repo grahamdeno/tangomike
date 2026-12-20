@@ -46,4 +46,4 @@ jobs:
         run: |
           sleep 20
           body=$(curl -fsSL "$SITE_URL/") || { echo "::error::$SITE_URL did not load"; exit 1; }
-          echo "$body" | grep -q "Small apps that give your attention back" && echo "::notice::$SITE_URL ok" || { echo "::error::$SITE_URL is not the new site"; exit 1; }
+          echo "$body" | grep -q "Small iPhone apps for what matters" && echo "::notice::$SITE_URL ok" || { echo "::error::$SITE_URL is not the new site"; exit 1; }
