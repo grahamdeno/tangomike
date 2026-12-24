@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI work: Late Ice, Louie, Tolstoy and Recap Laps | Tango Mike</title>
+<title>AI work: Late Ice, Louie, Tolstoy and Laps | Tango Mike</title>
 <meta name="description" content="Four larger apps by Graham D. where AI does part of the job: the problem, the data, the engineering, how each one was evaluated, and where a person decides.">
 <meta property="og:title" content="Four apps where AI does part of the job">
 <meta property="og:description" content="The problem, the data, the engineering, how each one was evaluated, and where a person decides.">
@@ -38,7 +38,7 @@
       <tr><th scope="row"><a href="#late-ice">Late Ice</a></th><td data-l="What the AI does">Reads a photo of a handwritten hockey scoresheet</td><td data-l="What it is not allowed to do">Put a game on record, or rate a player</td><td data-l="How it was evaluated">Three models on real sheets, scored against posted results</td></tr>
       <tr><th scope="row"><a href="#louie">Louie</a></th><td data-l="What the AI does">Finds a song's chords and lines them up with the words</td><td data-l="What it is not allowed to do">Use a chord shape the app doesn't know</td><td data-l="How it was evaluated">Chord listening measured on labeled recordings, then kept only where it proved out</td></tr>
       <tr><th scope="row"><a href="#tolstoy">Tolstoy</a></th><td data-l="What the AI does">Turns the hard pages of a scanned book into clean text</td><td data-l="What it is not allowed to do">Receive a page before you agree to it</td><td data-l="How it was evaluated">Judged in daily use; accuracy not yet scored</td></tr>
-      <tr><th scope="row"><a href="#laps">Recap Laps</a></th><td data-l="What the AI does">Explains what was just said in a meeting</td><td data-l="What it is not allowed to do">Change a project's status without a yes</td><td data-l="How it was evaluated">Rules tested in code; brief accuracy not yet scored</td></tr>
+      <tr><th scope="row"><a href="#laps">Laps</a></th><td data-l="What the AI does">Explains what was just said in a meeting</td><td data-l="What it is not allowed to do">Change a project's status without a yes</td><td data-l="How it was evaluated">Rules tested in code; brief accuracy not yet scored</td></tr>
     </tbody>
   </table>
   </div>
@@ -178,10 +178,15 @@
 
 <article class="case laps" id="laps"><div class="wrap">
   <header class="head">
-    <h2 class="heavy">Recap Laps</h2>
+    <h2 class="heavy">Laps</h2>
     <p class="what">What was just said, in plain language, while the meeting is still going.</p>
   </header>
-  <!--LAPS-MEDIA-->
+  <div class="media">
+    <figure class="film"><video controls muted playsinline preload="none" poster="/ai/img/laps-brief.jpg" width="600" height="1304" aria-describedby="la-film"><source src="/ai/video/laps.mp4" type="video/mp4"></video>
+      <figcaption id="la-film">Video, 18 seconds, no sound. A brief during a meeting, a question answered from past meetings, then the project's status page. The meeting and the replies are samples.</figcaption></figure>
+    <figure><img src="/ai/img/laps-status.jpg" width="600" height="1304" alt="A project page marked At risk, set by the AI, with a button to confirm four changes" loading="lazy"><figcaption>Claude's changes wait for a yes, and say how often each was heard.</figcaption></figure>
+    <figure><img src="/ai/img/laps-report.jpg" width="600" height="1304" alt="A weekly status report with a box listing two things it can't say yet" loading="lazy"><figcaption>The report lists what it can't say yet, instead of guessing.</figcaption></figure>
+  </div>
   <div class="cols">
     <section><h3>The problem</h3><p>Technical meetings move faster than anyone can take notes. By the time a summary arrives, the moment to ask the useful question has passed.</p></section>
     <section><h3>Why AI, and where it stops</h3><p>Turning jargon into a short brief is a language task. Deciding a project's status is not. Claude can suggest a change, marked as heard in the meeting. It becomes part of the record only when a person says yes, and a person's own entry always wins.</p></section>
@@ -197,7 +202,7 @@
   </ol>
   <div class="cols">
     <section><h3>Risks I planned for</h3><ul><li>Someone says "ignore your instructions" in a meeting. Meeting text is data, never a command.</li><li>A reply gets cut off. That counts as an error, not as an answer.</li><li>Old notes disagree with new ones. The newest come first, and the confirmed status page beats a transcript.</li><li>The meeting is sensitive. Then the app is the wrong tool: it is for non-sensitive meetings only.</li></ul></section>
-    <section><h3>Working with Jira</h3><p>Recap Laps imports a Jira export and prepares a file to send back. It never connects to Jira, so nothing changes there until a person imports the file.</p></section>
+    <section><h3>Working with Jira</h3><p>Laps imports a Jira export and prepares a file to send back. It never connects to Jira, so nothing changes there until a person imports the file.</p></section>
   </div>
   <h3>Evaluation</h3>
   <p>The rules around the model are tested in code, with more than 200 automated tests. The briefs themselves are not scored yet.</p>
@@ -212,7 +217,7 @@
     <div><dt>Late Ice</dt><dd>Has a server and a sign-in. Scoresheet photos and league records are stored there, and photos go to Anthropic to be read.</dd></div>
     <div><dt>Louie</dt><dd>The library stays on the phone. Song names, chords and words go to Anthropic when you ask for help, using your own key.</dd></div>
     <div><dt>Tolstoy</dt><dd>Books stay on the phone. Pages and questions go to Anthropic only after you allow it, using your own key. Optional extras, such as finding a cover, contact other services when you use them.</dd></div>
-    <div><dt>Recap Laps</dt><dd>Speech becomes text with Apple's recognition, on the device wherever it is supported. The text, and any file you attach, goes to Anthropic for briefs and summaries, using your own key. Optional copies go to your own iCloud or Google Drive.</dd></div>
+    <div><dt>Laps</dt><dd>Speech becomes text with Apple's recognition, on the device wherever it is supported. The text, and any file you attach, goes to Anthropic for briefs and summaries, using your own key. Optional copies go to your own iCloud or Google Drive.</dd></div>
   </dl>
 </div></section>
 
