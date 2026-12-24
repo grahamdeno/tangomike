@@ -4,6 +4,8 @@ The home page for Graham D.'s iPhone apps. Each app with a live site is linked f
 
 The main lineup is grouped as Everyday (Shoebox, Pop In, Overlap), Family & people (Held Dear, Zusammen, Sinew) and For yourself (Scales, Lineation). A quieter "Coming next" list names NVNTRY and Rep Bell.
 
+The AI work page (`site/ai/`) writes up four private apps: Late Ice, Louie, Tolstoy and Laps. It never links to the apps or their repos, and every picture and video uses invented or public-domain content. Evaluation numbers on it come from runs recorded in each app's repo; add a number only when there is a run behind it.
+
 - `site/`: the static site. No build step, no scripts, strict CSP (`site/_headers`).
 - `.github/workflows/site.yml`: deploys `site/` to the Cloudflare Pages project `tangomike-home` on pushes to main.
 
