@@ -37,7 +37,7 @@
     <tbody>
       <tr><th scope="row"><a href="#late-ice">Late Ice</a></th><td data-l="What the AI does">Reads a photo of a handwritten hockey scoresheet</td><td data-l="What it is not allowed to do">Put a game on record, or rate a player</td><td data-l="How it was evaluated">Three models on real sheets, scored against posted results</td></tr>
       <tr><th scope="row"><a href="#louie">Louie</a></th><td data-l="What the AI does">Finds a song's chords and lines them up with the words</td><td data-l="What it is not allowed to do">Use a chord shape the app doesn't know</td><td data-l="How it was evaluated">Chord listening measured on labeled recordings, then kept only where it proved out</td></tr>
-      <tr><th scope="row"><a href="#tolstoy">Tolstoy</a></th><td data-l="What the AI does">Turns the hard pages of a scanned book into clean text</td><td data-l="What it is not allowed to do">Receive a page before you agree to it</td><td data-l="How it was evaluated">Two models on 60 real scanned pages, scored word by word</td></tr>
+      <tr><th scope="row"><a href="#tolstoy">Tolstoy</a></th><td data-l="What the AI does">Turns the hard pages of a scanned book into clean text</td><td data-l="What it is not allowed to do">Receive a page before you agree to it</td><td data-l="How it was evaluated">The iPhone and two models on 60 real scanned pages, scored word by word</td></tr>
       <tr><th scope="row"><a href="#laps">Laps</a></th><td data-l="What the AI does">Explains what was just said in a meeting</td><td data-l="What it is not allowed to do">Change a project's status without a yes</td><td data-l="How it was evaluated">Three models on scripted meetings with known answers</td></tr>
     </tbody>
   </table>
@@ -180,15 +180,16 @@
   <div class="scroll" tabindex="0" role="region" aria-label="Tolstoy evaluation results">
   <table class="num">
     <caption>Words wrong, missing or added, per 1,000. Claude 5.5 models, December 2026, one run</caption>
-    <thead><tr><th scope="col">Pages</th><th scope="col">Haiku</th><th scope="col">Sonnet</th></tr></thead>
+    <thead><tr><th scope="col">Pages</th><th scope="col">iPhone, free</th><th scope="col">Haiku</th><th scope="col">Sonnet</th></tr></thead>
     <tbody>
-      <tr><th scope="row">All 60 pages</th><td>5.1</td><td><strong>2.2</strong></td></tr>
-      <tr><th scope="row">Worst single page</th><td>72.3</td><td><strong>11.7</strong></td></tr>
+      <tr><th scope="row">All 60 pages</th><td>22.7</td><td>5.1</td><td><strong>2.2</strong></td></tr>
+      <tr><th scope="row">Worst single page</th><td>260.9</td><td>72.3</td><td><strong>11.7</strong></td></tr>
     </tbody>
   </table>
   </div>
-  <p>The worst page taught me more than the average. Haiku read it well, then added a remark of its own: "The page in this image is page 22, not page 26." The app tells Claude the page's place in the file, and Haiku noticed that the printed number differed. A listener would hear that sentence in the middle of a poem.</p>
-  <p class="limits"><b>What's missing.</b> The iPhone's own reading hasn't been scored yet. These books are plain, single-column print. Two-column pages, footnotes and badly worn type still need their own test.</p>
+  <p>The worst pages taught me more than the averages. The iPhone read five of the six books at about 13 errors per 1,000 words. On the sixth it left the running heads in and put some lines out of order, yet it marked none of the 60 pages as hard to read. The app offers Claude for the pages the phone is unsure about, so that signal has to catch jumbled lines, not only blurry letters.</p>
+  <p>Haiku read its worst page well, then added a remark of its own: "The page in this image is page 22, not page 26." The app tells Claude the page's place in the file, and Haiku noticed that the printed number differed. A listener would hear that sentence in the middle of a poem.</p>
+  <p class="limits"><b>What's missing.</b> The iPhone's code ran on a Mac, so a phone could differ slightly. These books are plain, single-column print. Two-column pages, footnotes and badly worn type still need their own test.</p>
   <p class="built"><b>Built with</b> SwiftUI, Apple Vision and speech frameworks, the user's own Claude key kept in the Keychain, a privacy check that runs on every change, and about 450 automated tests.</p>
 </div></article>
 
