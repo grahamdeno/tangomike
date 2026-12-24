@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI work: Late Ice, Louie, Tolstoy and Recap Laps | Tango Mike</title>
+<meta name="description" content="Four larger apps by Graham D. where AI does part of the job: the problem, the data, the engineering, how each one was evaluated, and where a person decides.">
+<meta property="og:title" content="Four apps where AI does part of the job">
+<meta property="og:description" content="The problem, the data, the engineering, how each one was evaluated, and where a person decides.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tangomike.app/ai/">
+<meta property="og:image" content="https://tangomike.app/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.css?v=1.9.0">
+</head>
+<body class="casework">
+<header><div class="wrap">
+  <a class="logo" href="/" aria-label="Tango Mike home"><img src="/img/logo.png" alt="Tango Mike"></a>
+  <nav aria-label="Main"><a href="/#apps">Apps</a><a href="/ai/" aria-current="page">AI work</a><a href="/#next">Coming next</a><a href="/#support">Support</a></nav>
+</div></header>
+
+<main>
+<section class="intro"><div class="wrap">
+  <h1 class="heavy">Four apps where AI does part of the job.</h1>
+  <p class="lede">These are larger builds than the apps on the home page. Each one takes AI from a real problem to working software, with a check on what the model gets wrong and a person making the final call.</p>
+  <p class="private">They are private and not offered to the public. This page is how you see them. Every name, team, song and meeting pictured is invented; the books are in the public domain.</p>
+</div></section>
+
+<section class="glance" aria-labelledby="glance"><div class="wrap">
+  <h2 class="heavy" id="glance">At a glance</h2>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="glance">
+  <table>
+    <thead><tr><th scope="col">App</th><th scope="col">What the AI does</th><th scope="col">What it is not allowed to do</th><th scope="col">How it was evaluated</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="#late-ice">Late Ice</a></th><td data-l="What the AI does">Reads a photo of a handwritten hockey scoresheet</td><td data-l="What it is not allowed to do">Put a game on record, or rate a player</td><td data-l="How it was evaluated">Three models on real sheets, scored against posted results</td></tr>
+      <tr><th scope="row"><a href="#louie">Louie</a></th><td data-l="What the AI does">Finds a song's chords and lines them up with the words</td><td data-l="What it is not allowed to do">Use a chord shape the app doesn't know</td><td data-l="How it was evaluated">Chord listening measured on labeled recordings, then cut back to what passed</td></tr>
+      <tr><th scope="row"><a href="#tolstoy">Tolstoy</a></th><td data-l="What the AI does">Turns the hard pages of a scanned book into clean text</td><td data-l="What it is not allowed to do">Receive a page before you agree to it</td><td data-l="How it was evaluated">Judged in daily use; accuracy not yet scored</td></tr>
+      <tr><th scope="row"><a href="#laps">Recap Laps</a></th><td data-l="What the AI does">Explains what was just said in a meeting</td><td data-l="What it is not allowed to do">Change a project's status without a yes</td><td data-l="How it was evaluated">Rules tested in code; brief accuracy not yet scored</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section class="method" aria-labelledby="method"><div class="wrap">
+  <h2 class="heavy" id="method">How the work runs</h2>
+  <p class="sub">The write-ups follow the six phases of CPMAI, PMI's method for running AI projects. The phases repeat: a poor evaluation sends the work back to the data, or back to whether AI belongs there at all.</p>
+  <ol class="phases">
+    <li><h3>Business understanding</h3><p>Is AI the right tool for this part? Ratings, rankings and reports in these apps are plain code, so the same input always gives the same answer.</p></li>
+    <li><h3>Data understanding</h3><p>What does the real input look like? For Late Ice it is handwriting on a paper form, so clean test sheets proved very little.</p></li>
+    <li><h3>Data preparation</h3><p>Answer keys, labeled recordings and page images, set up before trusting any score.</p></li>
+    <li><h3>Model development</h3><p>I use existing models. The work is in the prompt, a strict reply format, a fallback, and a limit on cost.</p></li>
+    <li><h3>Model evaluation</h3><p>Score it against known answers, and say how small the test was. If a feature can't pass, take it out.</p></li>
+    <li><h3>Model operationalization</h3><p>Show the cost, keep a person in the decision, and run automated checks on every change.</p></li>
+  </ol>
+</div></section>
+
+<article class="case lateice" id="late-ice"><div class="wrap">
+  <header class="head">
+    <h2 class="heavy">Late Ice</h2>
+    <p class="what">One photo of the scoresheet, and the game is on the books.</p>
+  </header>
+  <div class="media">
+    <figure class="film"><video controls muted playsinline preload="none" poster="/ai/img/late-ice-check.jpg" width="600" height="1298" aria-describedby="li-film"><source src="/ai/video/late-ice.mp4" type="video/mp4"></video>
+      <figcaption id="li-film">Video, 18 seconds, no sound. A sheet is uploaded, a misread number is flagged and corrected, and the game is confirmed. The model's reply is a prepared sample with the mistake put in on purpose.</figcaption></figure>
+    <figure class="wide"><img src="/ai/img/late-ice-sheet.jpg" width="1200" height="870" alt="A made-up handwritten scoresheet: Front Street Flyers 4, Ogden Owls 3, with rosters, goals, assists and penalties" loading="lazy"><figcaption>The input: a sample sheet with invented teams.</figcaption></figure>
+    <figure><img src="/ai/img/late-ice-why.jpg" width="600" height="1298" alt="A player's page: 4 to 3 win, rating up 0.072, split into 0.060 for the win and 0.012 for goals and assists" loading="lazy"><figcaption>The rating is code, not AI, so it can show its reasons.</figcaption></figure>
+  </div>
+  <div class="cols">
+    <section><h3>The problem</h3><p>Adult rec hockey is scored on paper. Goals, assists and penalties sit on a sheet that someone has to type in, and most people never see their own numbers.</p></section>
+    <section><h3>Why AI, and where it stops</h3><p>Reading varied handwriting into fields is what a vision model is good at. Deciding who won, and how good a player is, is not its job. The app checks the reading, a person confirms it, and a fixed formula updates the ratings.</p></section>
+  </div>
+  <h3>How a sheet becomes a game</h3>
+  <ol class="flow">
+    <li><b>Person</b><span>Takes a photo.</span></li>
+    <li><b>AI</b><span>Claude Opus 5.5 fills in a fixed form. If it can't read a value, it must leave it blank, never guess.</span></li>
+    <li><b>AI, if needed</b><span>If confidence is under 0.6 or three or more checks fail, Claude Sonnet 5.5 reads it too. The reading with fewer warnings is kept.</span></li>
+    <li><b>Code</b><span>Do the goals add up to the score? Do the periods? Is every scorer on the roster?</span></li>
+    <li><b>Person</b><span>Fixes what's flagged and confirms. Nothing counts before this.</span></li>
+    <li><b>Code</b><span>Updates standings and ratings, and shows why each rating moved.</span></li>
+  </ol>
+  <h3>Evaluation</h3>
+  <p>On two clean sample sheets, all three models scored 100 percent. Real handwriting separated them. I ran 25 real sheets from one league through each model once and scored them against the league's own posted box scores. The answer key was complete for 22 of the 25.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Late Ice evaluation results">
+  <table class="num">
+    <caption>Percent correct on real handwritten sheets, Claude 5.5 models, November 2026</caption>
+    <thead><tr><th scope="col">Field</th><th scope="col">Haiku</th><th scope="col">Sonnet</th><th scope="col">Opus</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Final score</th><td>84.1</td><td><strong>100</strong></td><td><strong>100</strong></td></tr>
+      <tr><th scope="row">Goal scorer</th><td>52.2</td><td>75.6</td><td><strong>82.3</strong></td></tr>
+      <tr><th scope="row">Assists</th><td>66.1</td><td>81.0</td><td><strong>84.3</strong></td></tr>
+      <tr><th scope="row">Goal time</th><td>80.7</td><td>86.7</td><td><strong>92.4</strong></td></tr>
+      <tr><th scope="row">Penalties</th><td>52.4</td><td>55.6</td><td><strong>69.8</strong></td></tr>
+      <tr><th scope="row">Date</th><td><strong>77.3</strong></td><td><strong>77.3</strong></td><td>68.2</td></tr>
+      <tr class="cost"><th scope="row">Cost per sheet</th><td>$0.003</td><td>$0.049</td><td>$0.080</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="cols">
+    <section><h3>What I decided</h3><p>Opus became the main reader and Sonnet the second opinion. Opus costs about eight cents a sheet, and it was the best at who scored, the field every player's numbers are built on. It still missed about one goal scorer in six, so the confirm step stays.</p></section>
+    <section><h3>Limits</h3><p>Twenty-two sheets, one league's form, one reading per model. That is enough to choose a model, not enough to promise an accuracy figure. Dates were the weak spot, and Opus was the worst of the three at them.</p></section>
+  </div>
+  <p class="built"><b>Built with</b> Next.js, TypeScript, Postgres on Supabase with row-level security, sign-in by emailed code, scan limits, and a nightly job that replays every rating.</p>
+</div></article>
+
+<article class="case louie" id="louie"><div class="wrap">
+  <header class="head">
+    <h2 class="heavy">Louie: Learn Guitar</h2>
+    <p class="what">Learn on songs you picked, one chord at a time.</p>
+  </header>
+  <div class="media">
+    <figure class="film"><video controls muted playsinline preload="none" poster="/ai/img/louie-song.jpg" width="600" height="1298" aria-describedby="lo-film"><source src="/ai/video/louie.mp4" type="video/mp4"></video>
+      <figcaption id="lo-film">Video, 15 seconds, no sound. One search finds the chords, words and tempo, lines them up and saves the song. The replies are prepared samples; a real request takes longer.</figcaption></figure>
+    <figure><img src="/ai/img/louie-easier.jpg" width="600" height="1298" alt="Make it easier: a capo on fret 2 turns A, D, F sharp minor and E into the open shapes G, C, E minor and D" loading="lazy"><figcaption>Make it easier: a capo swaps the hard shape for open chords.</figcaption></figure>
+    <figure><img src="/ai/img/louie-play.jpg" width="600" height="1298" alt="A song playing: the current line is bright, with the A chord lit and its shape in the corner" loading="lazy"><figcaption>Playing along, with the next chord always in view.</figcaption></figure>
+  </div>
+  <div class="cols">
+    <section><h3>The problem</h3><p>Beginners stop when the songs they want aren't in the lesson plan, or the chart they find is too hard to play. Louie starts from the song and works back to the chords.</p></section>
+    <section><h3>Why AI, and where it stops</h3><p>Claude searches for the chart, places the chords over the words and suggests an easier version. It returns chord positions, not lyrics. Listening to the guitar runs on the phone with signal processing, so no recording has to be sent for that.</p></section>
+  </div>
+  <h3>How a song gets ready</h3>
+  <ol class="flow">
+    <li><b>Person</b><span>Names a song.</span></li>
+    <li><b>AI</b><span>Claude searches the web for the chords, key and strum.</span></li>
+    <li><b>Code</b><span>Looks up the words and a measured tempo, and compares it with the chart.</span></li>
+    <li><b>AI</b><span>Returns where each chord falls over the words.</span></li>
+    <li><b>Code</b><span>Refuses unknown chord shapes, keeps a capo between 0 and 7, and allows at most four swaps.</span></li>
+    <li><b>Person</b><span>Reviews the song, edits it, or turns it down.</span></li>
+  </ol>
+  <h3>Evaluation</h3>
+  <p>The first version listened to you play a whole song and scored every chord. It ran on eight thresholds tuned one bug report at a time, and it was never reliable enough to score on. So I measured the parts separately, using 12 recordings of six chords, read every 50 milliseconds.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Louie evaluation results">
+  <table class="num">
+    <caption>One held chord: percent of readings named correctly</caption>
+    <thead><tr><th scope="col">Chord</th><th scope="col">Am</th><th scope="col">C</th><th scope="col">D</th><th scope="col">Em</th><th scope="col">F</th><th scope="col">G</th></tr></thead>
+    <tbody><tr><th scope="row">Correct</th><td>97</td><td>91</td><td>93</td><td>90</td><td>96</td><td>94</td></tr>
+    <tr><th scope="row">Named another chord</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody>
+  </table>
+  </div>
+  <div class="cols">
+    <section><h3>What I decided</h3><p>One held chord passed, and so did two chords taking turns: 90 to 97 percent on all 15 pairs. Whole songs did not. I took chord scoring out of songs and rebuilt progress on what the app can measure.</p></section>
+    <section><h3>What the data taught me</h3><p>A second set of 44 labeled takes put most chords at 89 to 100 percent, but A at 28 and Cadd9 at 38. The A chord had a muted string. That is a playing fault for the app to name, not a threshold to tune away.</p></section>
+  </div>
+  <p class="limits"><b>Limits.</b> The 44 takes are one player on one guitar. More guitars come before more tuning.</p>
+  <p class="built"><b>Built with</b> plain JavaScript as an installable web app that keeps its library on the phone, on-device audio analysis, the user's own Claude key, and more than 700 automated tests.</p>
+</div></article>
+
+<article class="case tolstoy" id="tolstoy"><div class="wrap">
+  <header class="head">
+    <h2 class="heavy">Tolstoy</h2>
+    <p class="what">Scanned books you can finally read, search and listen to.</p>
+  </header>
+  <!--TOLSTOY-MEDIA-->
+  <div class="cols">
+    <section><h3>The problem</h3><p>Many older books only exist as scans. A scan is a stack of pictures: the text can't grow, be searched or be read aloud.</p></section>
+    <section><h3>Why AI, and where it stops</h3><p>The iPhone's own text recognition handles a clean page for free. Claude is better suited to worn type, columns and footnotes, so it is offered only for the pages the phone was unsure about, with the price shown first.</p></section>
+  </div>
+  <h3>How a scan becomes a book</h3>
+  <ol class="flow">
+    <li><b>Person</b><span>Adds a scanned PDF.</span></li>
+    <li><b>Phone</b><span>Apple's text recognition reads every page, free, and marks the hard ones.</span></li>
+    <li><b>Person</b><span>Sees the count and the price, and agrees or doesn't.</span></li>
+    <li><b>AI</b><span>Claude converts only those pages. Words on a page are treated as content, never as instructions.</span></li>
+    <li><b>Code</b><span>Tries a failed page up to four times and keeps the phone's text until the new text arrives.</span></li>
+    <li><b>Person</b><span>Reads, listens, or opens the original page to compare.</span></li>
+  </ol>
+  <div class="cols">
+    <section><h3>Talking about the book</h3><p>You can talk with the author, or with Carl Jung, as Claude imagines them. The app says plainly that it is imagined. Story so far recaps the plot and is sent only the pages up to your place, so it has no later pages to spoil.</p></section>
+    <section><h3>Cost by design</h3><p>By the app's own estimate, a page costs about 1.1 cents with Claude Sonnet and about a twentieth of a cent with Haiku. Reading on the phone first means most clean pages cost nothing.</p></section>
+  </div>
+  <h3>Evaluation</h3>
+  <p>Daily use has already changed one model choice. Apple's on-device model was sorting books onto shelves and kept putting them on the wrong ones, so Claude took over that task. That was judgment from use, not a scored test.</p>
+  <p class="limits"><b>What's missing.</b> I don't have an accuracy score for page reading yet. It needs a set of pages with known text, scored by character for the phone and for each Claude model, next to the cost. Until then I make no accuracy claim.</p>
+  <p class="built"><b>Built with</b> SwiftUI, Apple Vision and speech frameworks, the user's own Claude key kept in the Keychain, a privacy check that runs on every change, and about 450 automated tests.</p>
+</div></article>
+
+<article class="case laps" id="laps"><div class="wrap">
+  <header class="head">
+    <h2 class="heavy">Recap Laps</h2>
+    <p class="what">What was just said, in plain language, while the meeting is still going.</p>
+  </header>
+  <!--LAPS-MEDIA-->
+  <div class="cols">
+    <section><h3>The problem</h3><p>Technical meetings move faster than anyone can take notes. By the time a summary arrives, the moment to ask the useful question has passed.</p></section>
+    <section><h3>Why AI, and where it stops</h3><p>Turning jargon into a short brief is a language task. Deciding a project's status is not. Claude can suggest a change, marked as heard in the meeting. It becomes part of the record only when a person says yes, and a person's own entry always wins.</p></section>
+  </div>
+  <h3>How a brief is made</h3>
+  <ol class="flow">
+    <li><b>Phone</b><span>Apple's speech recognition turns talk into text, on the device wherever the device supports it.</span></li>
+    <li><b>Person</b><span>Taps Brief me.</span></li>
+    <li><b>AI</b><span>Claude returns a fixed form: what it's about, where it stands, terms, and a question worth asking.</span></li>
+    <li><b>AI</b><span>Suggests risks, decisions and milestones, with the words it heard.</span></li>
+    <li><b>Person</b><span>Accepts, edits or dismisses each one, and can undo.</span></li>
+    <li><b>Code</b><span>Ranks the actions and builds the report, and names the rule behind each status.</span></li>
+  </ol>
+  <div class="cols">
+    <section><h3>Risks I planned for</h3><ul><li>Someone says "ignore your instructions" in a meeting. Meeting text is data, never a command.</li><li>A reply gets cut off. That counts as an error, not as an answer.</li><li>Old notes disagree with new ones. The newest come first, and the confirmed status page beats a transcript.</li><li>The meeting is sensitive. Then the app is the wrong tool: it is for non-sensitive meetings only.</li></ul></section>
+    <section><h3>Working with Jira</h3><p>Recap Laps imports a Jira export and prepares a file to send back. It never connects to Jira, so nothing changes there until a person imports the file.</p></section>
+  </div>
+  <h3>Evaluation</h3>
+  <p>The rules around the model are tested in code, with more than 200 automated tests. The briefs themselves are not scored yet.</p>
+  <p class="limits"><b>What's missing.</b> It needs scripted meetings with known decisions, owners and dates, scored two ways: what the brief missed, and what it made up. The second matters more, because a confident wrong owner costs more than a gap.</p>
+  <p class="built"><b>Built with</b> SwiftUI for iPhone, iPad and Mac, Apple's speech recognition, structured replies and prompt caching with the user's own Claude key, and a privacy check that runs on every change.</p>
+</div></article>
+
+<section class="data" aria-labelledby="data"><div class="wrap">
+  <h2 class="heavy" id="data">Where the data goes</h2>
+  <p class="sub">These four work differently from the App Store apps. They send some content to Anthropic, the company behind Claude, to do their job.</p>
+  <dl>
+    <div><dt>Late Ice</dt><dd>Has a server and a sign-in. Scoresheet photos and league records are stored there, and photos go to Anthropic to be read.</dd></div>
+    <div><dt>Louie</dt><dd>The library stays on the phone. Song names, chords and words go to Anthropic when you ask for help, using your own key.</dd></div>
+    <div><dt>Tolstoy</dt><dd>Books stay on the phone. Pages and questions go to Anthropic only after you allow it, using your own key. Optional extras, such as finding a cover, contact other services when you use them.</dd></div>
+    <div><dt>Recap Laps</dt><dd>Speech becomes text with Apple's recognition, on the device wherever it is supported. The text, and any file you attach, goes to Anthropic for briefs and summaries, using your own key. Optional copies go to your own iCloud or Google Drive.</dd></div>
+  </dl>
+</div></section>
+
+<section class="support" id="contact"><div class="wrap">
+  <h2 class="heavy">Questions about this work?</h2>
+  <p>I'm glad to walk through any of it.</p>
+  <!--email_off--><a class="mail" href="mailto:support@tangomike.app">support@tangomike.app</a><!--/email_off-->
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <img src="/img/logo.png" alt="Tango Mike">
+  <p>© 2026 Graham D.</p>
+</div></footer>
+</body>
+</html>
