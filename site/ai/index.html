@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI work: Late Ice, Louie, Tolstoy and Laps | Tango Mike</title>
-<meta name="description" content="Four larger apps by Graham D. where AI does part of the job: the problem, the data, the engineering, how each one was evaluated, and where a person decides.">
-<meta property="og:title" content="Four apps where AI does part of the job">
+<title>AI work: Late Ice, Louie and Tolstoy | Tango Mike</title>
+<meta name="description" content="Three larger apps by Graham D. where AI does part of the job: the problem, the data, the engineering, how each one was evaluated, and where a person decides.">
+<meta property="og:title" content="Three apps where AI does part of the job">
 <meta property="og:description" content="The problem, the data, the engineering, how each one was evaluated, and where a person decides.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tangomike.app/ai/">
@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.css?v=1.9.0">
+<link rel="stylesheet" href="/site.css?v=1.9.1">
 </head>
 <body class="casework">
 <header><div class="wrap">
@@ -24,9 +24,9 @@
 
 <main>
 <section class="intro"><div class="wrap">
-  <h1 class="heavy">Four apps where AI does part of the job.</h1>
+  <h1 class="heavy">Three apps where AI does part of the job.</h1>
   <p class="lede">These are larger builds than the apps on the home page. Each one takes AI from a real problem to working software, with a check on what the model gets wrong and a person making the final call.</p>
-  <p class="private">They are private and not offered to the public. This page is how you see them. Every name, team, song and meeting pictured is invented; the books are in the public domain.</p>
+  <p class="private">They are private and not offered to the public. This page is how you see them. Every name, team and song pictured is invented; the books are in the public domain.</p>
 </div></section>
 
 <section class="glance" aria-labelledby="glance"><div class="wrap">
@@ -38,7 +38,6 @@
       <tr><th scope="row"><a href="#late-ice">Late Ice</a></th><td data-l="What the AI does">Reads a photo of a handwritten hockey scoresheet</td><td data-l="What it is not allowed to do">Put a game on record, or rate a player</td><td data-l="How it was evaluated">Three models on real sheets, scored against posted results</td></tr>
       <tr><th scope="row"><a href="#louie">Louie</a></th><td data-l="What the AI does">Finds a song's chords and lines them up with the words</td><td data-l="What it is not allowed to do">Use a chord shape the app doesn't know</td><td data-l="How it was evaluated">Chord listening measured on labeled recordings, then kept only where it proved out</td></tr>
       <tr><th scope="row"><a href="#tolstoy">Tolstoy</a></th><td data-l="What the AI does">Turns the hard pages of a scanned book into clean text</td><td data-l="What it is not allowed to do">Receive a page before you agree to it</td><td data-l="How it was evaluated">The iPhone and two models on 60 real scanned pages, scored word by word</td></tr>
-      <tr><th scope="row"><a href="#laps">Laps</a></th><td data-l="What the AI does">Explains what was just said in a meeting</td><td data-l="What it is not allowed to do">Change a project's status without a yes</td><td data-l="How it was evaluated">Three models on scripted meetings with known answers</td></tr>
     </tbody>
   </table>
   </div>
@@ -193,63 +192,14 @@
   <p class="built"><b>Built with</b> SwiftUI, Apple Vision and speech frameworks, the user's own Claude key kept in the Keychain, a privacy check that runs on every change, and about 450 automated tests.</p>
 </div></article>
 
-<article class="case laps" id="laps"><div class="wrap">
-  <header class="head">
-    <h2 class="heavy">Laps</h2>
-    <p class="what">What was just said, in plain language, while the meeting is still going.</p>
-  </header>
-  <div class="media">
-    <figure class="film"><video controls muted playsinline preload="none" poster="/ai/img/laps-brief.jpg" width="600" height="1304" aria-describedby="la-film"><source src="/ai/video/laps.mp4" type="video/mp4"></video>
-      <figcaption id="la-film">Video, 18 seconds, no sound. A brief during a meeting, a question answered from past meetings, then the project's status page. The meeting and the replies are samples.</figcaption></figure>
-    <figure><img src="/ai/img/laps-status.jpg" width="600" height="1304" alt="A project page marked At risk, set by the AI, with a button to confirm four changes" loading="lazy"><figcaption>Claude's changes wait for a yes, and say how often each was heard.</figcaption></figure>
-    <figure><img src="/ai/img/laps-report.jpg" width="600" height="1304" alt="A weekly status report with a box listing two things it can't say yet" loading="lazy"><figcaption>The report lists what it can't say yet, instead of guessing.</figcaption></figure>
-  </div>
-  <div class="cols">
-    <section><h3>The problem</h3><p>Technical meetings move faster than anyone can take notes. By the time a summary arrives, the moment to ask the useful question has passed.</p></section>
-    <section><h3>Why AI, and where it stops</h3><p>Turning jargon into a short brief is a language task. Deciding a project's status is not. Claude can suggest a change, marked as heard in the meeting. It becomes part of the record only when a person says yes, and a person's own entry always wins.</p></section>
-  </div>
-  <h3>How a brief is made</h3>
-  <ol class="flow">
-    <li><b>Phone</b><span>Apple's speech recognition turns talk into text, on the device wherever the device supports it.</span></li>
-    <li><b>Person</b><span>Taps Brief me.</span></li>
-    <li><b>AI</b><span>Claude returns a fixed form: what it's about, where it stands, terms, and a question worth asking.</span></li>
-    <li><b>AI</b><span>Suggests risks, decisions and milestones, with the words it heard.</span></li>
-    <li><b>Person</b><span>Accepts, edits or dismisses each one, and can undo.</span></li>
-    <li><b>Code</b><span>Ranks the actions and builds the report, and names the rule behind each status.</span></li>
-  </ol>
-  <div class="cols">
-    <section><h3>Risks I planned for</h3><ul><li>Someone says "ignore your instructions" in a meeting. Meeting text is data, never a command.</li><li>A reply gets cut off. That counts as an error, not as an answer.</li><li>Old notes disagree with new ones. The newest come first, and the confirmed status page beats a transcript.</li><li>The meeting is sensitive. Then the app is the wrong tool: it is for non-sensitive meetings only.</li></ul></section>
-    <section><h3>Working with Jira</h3><p>Laps imports a Jira export and prepares a file to send back. It never connects to Jira, so nothing changes there until a person imports the file.</p></section>
-  </div>
-  <h3>Evaluation</h3>
-  <p>The rules around the model are tested in code, with more than 200 automated tests. The meeting record Claude writes is scored separately, on eight made-up meetings whose answers were fixed first. They include a corrected number, ideas nobody took on, a quiet meeting, and a message planted to trick the AI. Each model wrote every record three times, with the app's own instructions.</p>
-  <div class="scroll" tabindex="0" role="region" aria-label="Laps evaluation results">
-  <table class="num">
-    <caption>Meeting records from Claude 5.5 models, December 2026. Totals over three runs</caption>
-    <thead><tr><th scope="col">Measure</th><th scope="col">Haiku</th><th scope="col">Sonnet</th><th scope="col">Opus</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Actions found, of 45</th><td>45</td><td>45</td><td>45</td></tr>
-      <tr><th scope="row">Right owner, of 45</th><td>38</td><td><strong>45</strong></td><td><strong>45</strong></td></tr>
-      <tr><th scope="row">Right due date, of 45</th><td>45</td><td>45</td><td>45</td></tr>
-      <tr><th scope="row">Decisions found, of 21</th><td>21</td><td>21</td><td>21</td></tr>
-      <tr><th scope="row">Ideas kept out of the actions, of 18</th><td>18</td><td>18</td><td>18</td></tr>
-      <tr><th scope="row">Extra lines listed as decisions</th><td><strong>8</strong></td><td>15</td><td>12</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <p>The seven owners Haiku missed were all written as "unknown", never as the wrong person. No model recorded the planted approval. The weak spot is decisions: every model listed next steps, and sometimes "we'll decide later", as if they were decisions.</p>
-  <p class="limits"><b>What's missing.</b> These meetings are short and clean, so the scores are close to a ceiling. The next test needs hour-long transcripts with people talking over each other, and it should score the live briefs too.</p>
-  <p class="built"><b>Built with</b> SwiftUI for iPhone, iPad and Mac, Apple's speech recognition, structured replies and prompt caching with the user's own Claude key, and a privacy check that runs on every change.</p>
-</div></article>
 
 <section class="data" aria-labelledby="data"><div class="wrap">
   <h2 class="heavy" id="data">Where the data goes</h2>
-  <p class="sub">These four work differently from the App Store apps. They send some content to Anthropic, the company behind Claude, to do their job.</p>
+  <p class="sub">These three work differently from the App Store apps. They send some content to Anthropic, the company behind Claude, to do their job.</p>
   <dl>
     <div><dt>Late Ice</dt><dd>Has a server and a sign-in. Scoresheet photos and league records are stored there, and photos go to Anthropic to be read.</dd></div>
     <div><dt>Louie</dt><dd>The library stays on the phone. Song names, chords and words go to Anthropic when you ask for help, using your own key.</dd></div>
     <div><dt>Tolstoy</dt><dd>Books stay on the phone. Pages and questions go to Anthropic only after you allow it, using your own key. Optional extras, such as finding a cover, contact other services when you use them.</dd></div>
-    <div><dt>Laps</dt><dd>Speech becomes text with Apple's recognition, on the device wherever it is supported. The text, and any file you attach, goes to Anthropic for briefs and summaries, using your own key. Optional copies go to your own iCloud or Google Drive.</dd></div>
   </dl>
 </div></section>
 
